@@ -14,7 +14,7 @@ class JobAssignment(models.Model):
     maintenance_cost = models.DecimalField(max_digits=10,decimal_places=2, null=True, blank=True)
 
     def __str__(self):
-        return f"{self.vehicle.plate_number} - {self.date}"
+        return f"{self.vehicle.license_plate} - {self.date}"
 
 
 class RepairingPart(models.Model):

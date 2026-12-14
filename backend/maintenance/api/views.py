@@ -21,34 +21,34 @@ class VehicleDetailUpdateView(generics.RetrieveUpdateAPIView):
 
 @extend_schema(tags=["Maintenance"])
 class MaintenancePersonnelRegisterView(generics.ListCreateAPIView):
-    queryset = MaintenancePersonnel.objects.all()
+    queryset = MaintenancePersonnel.objects.all().order_by("id")
     serializer_class = MaintenancePersonnelSerializer
     permission_classes = [permissions.IsAdminUser]
 
 
 @extend_schema(tags=["Maintenance"])
 class JobAssignmentListView(generics.ListAPIView):
-    queryset = JobAssignment.objects.all()
+    queryset = JobAssignment.objects.all().order_by("id")
     serializer_class = JobAssignmentSerializer
     permission_classes = [IsMaintenance]
 
 
 @extend_schema(tags=["Maintenance"])
 class JobAssignmentCreateView(generics.CreateAPIView):
-    queryset = JobAssignment.objects.all()
+    queryset = JobAssignment.objects.all().order_by("id")
     serializer_class = JobAssignmentSerializer
     permission_classes = [IsMaintenance]
 
 
 @extend_schema(tags=["Maintenance"])
 class RepairingPartListView(generics.ListAPIView):
-    queryset = RepairingPart.objects.all()
+    queryset = RepairingPart.objects.all().order_by("id")
     serializer_class = RepairingPartSerializer
     permission_classes = [IsMaintenance]
 
 
 @extend_schema(tags=["Maintenance"])
 class RepairingPartCreateView(generics.CreateAPIView):
-    queryset = RepairingPart.objects.all()
+    queryset = RepairingPart.objects.all().order_by("id")
     serializer_class = RepairingPartSerializer
     permission_classes = [IsMaintenance]

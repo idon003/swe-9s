@@ -62,11 +62,8 @@ class GasFuelingSerializer(serializers.ModelSerializer):
         )
 
     def create(self, validated_data):
-        vehicle_id = validated_data.pop("vehicle_id")
-        personal_id = validated_data.pop("personal_id")
-        fueling_person = FuelingPersonnel.objects.get(pk=personal_id)
-        vehicle = Vehicle.objects.get(pk=vehicle_id)
-        fueling = GasFueling.objects.create(
+        vehicle = validated_data.pop("vehicle_id")
+        fueling_person = validated_data.pop("personal_id")
+        return GasFueling.objects.create(
             fueling_person=fueling_person, vehicle=vehicle, **validated_data
         )
-        return fueling

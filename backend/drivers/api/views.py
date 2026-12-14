@@ -8,14 +8,14 @@ from .permissions import IsAssignedDriver, IsDriver, IsOwner
 
 @extend_schema(tags=["Driver"])
 class DriverRegistrationView(generics.ListCreateAPIView):
-    queryset = Driver.objects.all()
+    queryset = Driver.objects.all().order_by("id")
     serializer_class = DriverSerializer
     permission_classes = [permissions.IsAdminUser]
 
 
 @extend_schema(tags=["Driver"])
 class DriverDetailView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Driver.objects.all()
+    queryset = Driver.objects.all().order_by("id")
     serializer_class = DriverSerializer
     permission_classes = [IsAssignedDriver, permissions.IsAdminUser]
     lookup_field = "pk"
@@ -23,14 +23,14 @@ class DriverDetailView(generics.RetrieveUpdateDestroyAPIView):
 
 @extend_schema(tags=["Route"])
 class AwaitingRouteView(generics.ListAPIView):
-    queryset = Route.objects.filter(status_route="awaiting")
+    queryset = Route.objects.filter(status_route="awaiting").order_by("id")
     serializer_class = RouteUpdateSerializer
     permission_classes = [permissions.IsAdminUser]
 
 
 @extend_schema(tags=["Route"])
 class AwaitingRouteDetailView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Route.objects.all()
+    queryset = Route.objects.all().order_by("id")
     serializer_class = RouteUpdateSerializer
     permission_classes = [permissions.IsAdminUser]
 
@@ -45,7 +45,7 @@ class AssignedRouteListView(generics.ListAPIView):
 
     def get_queryset(self):
         driver = self.request.user
-        return Route.objects.filter(assigned_driver=driver.id, status_route="awaiting")
+        return Route.objects.filter(assigned_driver=driver.id, status_route="awaiting").order_by("id")
 
 
 @extend_schema(tags=["Route"])
@@ -55,12 +55,12 @@ class ActiveRouteView(generics.ListAPIView):
 
     def get_queryset(self):
         driver = self.request.user
-        return Route.objects.filter(assigned_driver=driver.id, status_route="active")
+        return Route.objects.filter(assigned_driver=driver.id, status_route="active").order_by("id")
 
 
 @extend_schema(tags=["Route"])
 class ChangeRouteStatusView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Route.objects.all()
+    queryset = Route.objects.all().order_by("id")
     serializer_class = RouteUpdateSerializer
     permission_classes = [IsAssignedDriver]
     lookup_field = "pk"
@@ -76,7 +76,7 @@ class CompletedRouteHistoryView(generics.ListAPIView):
 
     def get_queryset(self):
         driver = self.request.user
-        return Route.objects.filter(assigned_driver=driver.id, status_route="completed")
+        return Route.objects.filter(assigned_driver=driver.id, status_route="completed").order_by("id")
 
 
 @extend_schema(tags=["Route"])
@@ -94,6 +94,6 @@ class RouteCreateView(generics.CreateAPIView):
 
 @extend_schema(tags=["Route"])
 class RouteDetaiUserView(generics.RetrieveAPIView):
-    queryset = Route.objects.all()
+    queryset = Route.objects.all().order_by("id")
     serializer_class = RouteSerializer
     permission_classes = [IsOwner]

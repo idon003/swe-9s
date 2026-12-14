@@ -45,6 +45,7 @@ class RouteSerializer(serializers.ModelSerializer):
     class Meta:
         model = Route
         fields = (
+            "id",
             "client",
             "name",
             "description",
@@ -78,12 +79,7 @@ class RouteUpdateSerializer(serializers.ModelSerializer):
             "status_route",
         )
     def update(self, instance, validated_data):
-        driver_id = validated_data.get('driver_id')
-        status_route = validated_data.get('status_route')
-        if driver_id:
-            assigned_driver = Driver.objects.get(pk = driver_id)
-            instance.assigned_driver = assigned_driver
-        if status_route:
-            instance.status_route = status_route
-        instance.save()
-        return instance
+        driver = validated_data.pop("driver_id", None)
+        if driver:
+            instance.assigned_driver = driver
+        return super().update(instance, validated_data)

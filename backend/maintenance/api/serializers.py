@@ -2,6 +2,7 @@ from django.db import IntegrityError
 from rest_framework import serializers
 from ..models import JobAssignment, RepairingPart, MaintenancePersonnel
 from vehicles.api.serializers import VehicleSerializer
+from vehicles.models import Vehicle
 
 
 class MaintenancePersonnelSerializer(serializers.ModelSerializer):
@@ -42,10 +43,27 @@ class RepairingPartSerializer(serializers.ModelSerializer):
 
 
 class JobAssignmentSerializer(serializers.ModelSerializer):
-    vehicle = VehicleSerializer()
-    repairing_parts = RepairingPartSerializer(many=True, read_only=True)
+    vehicle = VehicleSerializer(read_only=True)
+    vehicle_id = serializers.PrimaryKeyRelatedField(
+        queryset=Vehicle.objects.all(), write_only=True
+    )
+    repairing_parts = RepairingPartSerializer(
+        source="repairingpart_set", many=True, read_only=True
+    )
 
     class Meta:
         model = JobAssignment
-        fields = "__all__"
+        fields = (
+            "id",
+            "vehicle",
+            "vehicle_id",
+            "date",
+            "description",
+            "maintenance_cost",
+            "repairing_parts",
+        )
+
+    def create(self, validated_data):
+        vehicle = validated_data.pop("vehicle_id")
+        return JobAssignment.objects.create(vehicle=vehicle, **validated_data)
 
