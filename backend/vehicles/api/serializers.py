@@ -23,13 +23,18 @@ class VehicleSerializer(serializers.ModelSerializer):
             "license_plate",
             "sitting_capacity",
             "driver_id",
+            "activeness",
         ]
 
+    def update(self, instance, validated_data):
+        driver = validated_data.pop("driver_id", None)
+        if driver:
+            instance.driver = driver
+        return super().update(instance, validated_data)
+
     def create(self, validated_data):
-        driver_id = validated_data.pop("driver_id")
-        vehicle_driver = Driver.objects.get(pk=driver_id)
-        vehicle = Vehicle.objects.create(driver=vehicle_driver, **validated_data)
-        return vehicle
+        vehicle_driver = validated_data.pop("driver_id")
+        return Vehicle.objects.create(driver=vehicle_driver, **validated_data)
 
 
 class AuctionVehicleSerializer(serializers.ModelSerializer):
@@ -42,6 +47,8 @@ class AuctionVehicleSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         license_plate = validated_data.pop("license_plate")
-        vehicle = Vehicle.objects.get(license_plate=license_plate)
-        auction = AuctionVehicle.objects.create(vehicle=vehicle, **validated_data)
-        return auction
+        try:
+            vehicle = Vehicle.objects.get(license_plate=license_plate)
+        except Vehicle.DoesNotExist:
+            raise serializers.ValidationError({"license_plate": ["Vehicle not found"]})
+        return AuctionVehicle.objects.create(vehicle=vehicle, **validated_data)

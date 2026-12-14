@@ -16,4 +16,4 @@ class GasFueling(models.Model):
     image_proof = models.ImageField(upload_to="image_proof/")
 
     def __str__(self):
-        return f"{self.vehicle.plate_number} - {self.date_and_time}"
+        return f"{self.vehicle.license_plate} - {self.date_and_time}"
